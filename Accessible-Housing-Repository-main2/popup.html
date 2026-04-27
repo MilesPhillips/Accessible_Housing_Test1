@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Accessible Living Assistant</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+
+
+    <div id="screen-housing-report">
+      <header class="tool-header">
+        <h1>Housing Report Saver</h1>
+      </header>
+
+      <div class="section-label">Listing info</div>
+      <label for="address-input">Address</label>
+      <input
+        type="text"
+        id="address-input"
+        placeholder="123 Main St, City, State"
+      />
+      <div id="normalized-address-display" class="meta" style="margin-top: 5px;"></div>
+
+      <label for="apartment-input"
+        >Apartment / unit <span class="optional-tag">(optional)</span></label
+      >
+      <input
+        type="text"
+        id="apartment-input"
+        placeholder="e.g. 4B"
+        autocomplete="off"
+      />
+
+      <label for="description-input">Description / Notes</label>
+      <textarea
+        id="description-input"
+        placeholder="Listing description or your notes about this place..."
+      ></textarea>
+
+      <div class="section-label" style="margin-top: 10px">
+        Accessibility filters
+      </div>
+
+      <div class="filter-category" id="accessibility-group">
+        <div class="filter-category-title">Visual impairment</div>
+        <label class="checkbox-item filter-row">
+          <input
+            type="checkbox"
+            class="accessibility-checkbox"
+            value="vi_wellLit"
+          />
+          Well-lit
+        </label>
+        <details class="filter-dropdown">
+          <summary>Braille</summary>
+          <div class="dropdown-checkboxes">
+            <label class="checkbox-item">
+              <input
+                type="checkbox"
+                class="accessibility-checkbox"
+                value="vi_braille_commonAreas"
+              />
+              Only common areas
+            </label>
+            <label class="checkbox-item">
+              <input
+                type="checkbox"
+                class="accessibility-checkbox"
+                value="vi_braille_everywhere"
+              />
+              Everywhere
+            </label>
+          </div>
+        </details>
+        <label class="checkbox-item filter-row">
+          <input
+            type="checkbox"
+            class="accessibility-checkbox"
+            value="vi_colorContrastedElectrical"
+          />
+          Color-contrasted electrical
+        </label>
+        <label class="checkbox-item filter-row">
+          <input
+            type="checkbox"
+            class="accessibility-checkbox"
+            value="vi_audibleApplianceIndicators"
+          />
+          Audible indicators for appliances
+        </label>
+      </div>
+
+      <div class="filter-category">
+        <div class="filter-category-title">Mobility</div>
+        <label class="checkbox-item filter-row">
+          <input
+            type="checkbox"
+            class="accessibility-checkbox"
+            value="mob_noStairs"
+          />
+          No stairs
+        </label>
+        <label class="checkbox-item filter-row">
+          <input
+            type="checkbox"
+            class="accessibility-checkbox"
+            value="mob_minimalStairs"
+          />
+          Minimal stairs
+        </label>
+        <label class="checkbox-item filter-row">
+          <input
+            type="checkbox"
+            class="accessibility-checkbox"
+            value="mob_firstOrSingleFloor"
+          />
+          First floor / single floor
+        </label>
+        <details class="filter-dropdown">
+          <summary>Elevator accessible</summary>
+          <div class="dropdown-checkboxes">
+            <label class="checkbox-item">
+              <input
+                type="checkbox"
+                class="accessibility-checkbox"
+                value="mob_elevator_1"
+              />
+              1 elevator
+            </label>
+            <label class="checkbox-item">
+              <input
+                type="checkbox"
+                class="accessibility-checkbox"
+                value="mob_elevator_2"
+              />
+              2 elevators
+            </label>
+            <label class="checkbox-item">
+              <input
+                type="checkbox"
+                class="accessibility-checkbox"
+                value="mob_elevator_3plus"
+              />
+              3+ elevators
+            </label>
+          </div>
+        </details>
+        <label class="checkbox-item filter-row">
+          <input
+            type="checkbox"
+            class="accessibility-checkbox"
+            value="mob_wideDoorways36to42"
+          />
+          Wide doorways (approx. 36–42 in.)
+        </label>
+        <label class="checkbox-item filter-row">
+          <input
+            type="checkbox"
+            class="accessibility-checkbox"
+            value="mob_stairLift"
+          />
+          Stair lift
+        </label>
+        <label class="checkbox-item filter-row">
+          <input
+            type="checkbox"
+            class="accessibility-checkbox"
+            value="mob_rollInShower"
+          />
+          Roll-in showers
+        </label>
+        <label class="checkbox-item filter-row">
+          <input
+            type="checkbox"
+            class="accessibility-checkbox"
+            value="mob_showerWithSeat"
+          />
+          Shower with seat
+        </label>
+        <details class="filter-dropdown">
+          <summary>Grab bars</summary>
+          <div class="dropdown-checkboxes">
+            <label class="checkbox-item">
+              <input
+                type="checkbox"
+                class="accessibility-checkbox"
+                value="mob_grabBars_kitchen"
+              />
+              Kitchen
+            </label>
+            <label class="checkbox-item">
+              <input
+                type="checkbox"
+                class="accessibility-checkbox"
+                value="mob_grabBars_stairways"
+              />
+              Stairways
+            </label>
+            <label class="checkbox-item">
+              <input
+                type="checkbox"
+                class="accessibility-checkbox"
+                value="mob_grabBars_other"
+              />
+              Other
+            </label>
+          </div>
+        </details>
+        <details class="filter-dropdown">
+          <summary>Lowered countertops (approx. 30–34 in.)</summary>
+          <div class="dropdown-checkboxes">
+            <label class="checkbox-item">
+              <input
+                type="checkbox"
+                class="accessibility-checkbox"
+                value="mob_loweredCounters_kitchen"
+              />
+              Kitchen
+            </label>
+            <label class="checkbox-item">
+              <input
+                type="checkbox"
+                class="accessibility-checkbox"
+                value="mob_loweredCounters_bathroom"
+              />
+              Bathroom
+            </label>
+            <label class="checkbox-item">
+              <input
+                type="checkbox"
+                class="accessibility-checkbox"
+                value="mob_loweredCounters_other"
+              />
+              Other
+            </label>
+          </div>
+        </details>
+        <details class="filter-dropdown">
+          <summary>Roll-under sinks</summary>
+          <div class="dropdown-checkboxes">
+            <label class="checkbox-item">
+              <input
+                type="checkbox"
+                class="accessibility-checkbox"
+                value="mob_rollUnderSinks_kitchen"
+              />
+              Kitchen
+            </label>
+            <label class="checkbox-item">
+              <input
+                type="checkbox"
+                class="accessibility-checkbox"
+                value="mob_rollUnderSinks_bathroom"
+              />
+              Bathroom
+            </label>
+            <label class="checkbox-item">
+              <input
+                type="checkbox"
+                class="accessibility-checkbox"
+                value="mob_rollUnderSinks_other"
+              />
+              Other
+            </label>
+          </div>
+        </details>
+        <label class="checkbox-item filter-row">
+          <input
+            type="checkbox"
+            class="accessibility-checkbox"
+            value="mob_frontFacingApplianceControls"
+          />
+          Appliances with front-facing controls
+        </label>
+        <label class="checkbox-item filter-row">
+          <input
+            type="checkbox"
+            class="accessibility-checkbox"
+            value="mob_leverDoorHandles"
+          />
+          Lever door handles
+        </label>
+        <details class="filter-dropdown">
+          <summary>Light switches</summary>
+          <div class="dropdown-checkboxes">
+            <label class="checkbox-item">
+              <input
+                type="checkbox"
+                class="accessibility-checkbox"
+                value="mob_lightSwitch_regular"
+              />
+              Switch-type (regular)
+            </label>
+            <label class="checkbox-item">
+              <input
+                type="checkbox"
+                class="accessibility-checkbox"
+                value="mob_lightSwitch_rocker"
+              />
+              Rocker-type (flat)
+            </label>
+            <label class="checkbox-item">
+              <input
+                type="checkbox"
+                class="accessibility-checkbox"
+                value="mob_lightSwitch_automatic"
+              />
+              Automatic
+            </label>
+            <label class="checkbox-item">
+              <input
+                type="checkbox"
+                class="accessibility-checkbox"
+                value="mob_lightSwitch_other"
+              />
+              Other
+            </label>
+          </div>
+        </details>
+      </div>
+
+      <div class="filter-category">
+        <div class="filter-category-title">Hearing impairment</div>
+        <details class="filter-dropdown">
+          <summary>Strobe-light alarms</summary>
+          <div class="dropdown-checkboxes">
+            <label class="checkbox-item">
+              <input
+                type="checkbox"
+                class="accessibility-checkbox"
+                value="hi_strobe_fireAlarms"
+              />
+              Fire alarms
+            </label>
+            <label class="checkbox-item">
+              <input
+                type="checkbox"
+                class="accessibility-checkbox"
+                value="hi_strobe_smokeDetectors"
+              />
+              Smoke detectors
+            </label>
+            <label class="checkbox-item">
+              <input
+                type="checkbox"
+                class="accessibility-checkbox"
+                value="hi_strobe_doorbells"
+              />
+              Doorbells
+            </label>
+          </div>
+        </details>
+        <label class="checkbox-item filter-row">
+          <input
+            type="checkbox"
+            class="accessibility-checkbox"
+            value="hi_visualApplianceIndicators"
+          />
+          Visual indicators for appliances
+        </label>
+      </div>
+
+      <div class="filter-category">
+        <div class="filter-category-title">Cognitive &amp; disabilities</div>
+        <label class="checkbox-item filter-row">
+          <input
+            type="checkbox"
+            class="accessibility-checkbox"
+            value="cog_easyToNavigate"
+          />
+          Easy to navigate
+        </label>
+        <label class="checkbox-item filter-row">
+          <input
+            type="checkbox"
+            class="accessibility-checkbox"
+            value="cog_dimmableLightingSoundproofing"
+          />
+          Dimmable lighting &amp; soundproofing (e.g., thick carpets or
+          insulation)
+        </label>
+        <label class="checkbox-item filter-row">
+          <input
+            type="checkbox"
+            class="accessibility-checkbox"
+            value="cog_stoveAutoShutoff"
+          />
+          Automatic shut-off on stove
+        </label>
+      </div>
+
+      <div class="filter-category">
+        <div class="filter-category-title">Other</div>
+        <label class="checkbox-item filter-row">
+          <input
+            type="checkbox"
+            class="accessibility-checkbox"
+            value="oth_highPowerOutlets"
+          />
+          High-power load electrical outlets
+        </label>
+        <label class="checkbox-item filter-row">
+          <input
+            type="checkbox"
+            class="accessibility-checkbox"
+            value="oth_dedicatedStorage"
+          />
+          Dedicated storage space
+        </label>
+        <label class="checkbox-item filter-row">
+          <input
+            type="checkbox"
+            class="accessibility-checkbox"
+            value="oth_hardwoodOrLaminate"
+          />
+          Hardwood or laminate flooring
+        </label>
+      </div>
+
+      <details class="form-scanner-section">
+        <summary>Scan Form</summary>
+        <div class="upload-area" id="drop-zone">
+          <input type="file" id="file-input" accept="image/*" hidden />
+          <div class="upload-icon">📷</div>
+          <p class="upload-label">Drop an image here</p>
+          <p class="upload-hint">or</p>
+          <button class="btn btn-primary" id="btn-upload-file">
+            Choose Image
+          </button>
+          <button class="btn btn-secondary" id="btn-camera">Use Camera</button>
+          <input
+            type="file"
+            id="camera-input"
+            accept="image/*"
+            capture="environment"
+            hidden
+          />
+        </div>
+
+        <div class="api-row">
+          <label for="form-api-key-input">Gemini API Key</label>
+          <input
+            type="password"
+            id="form-api-key-input"
+            placeholder="Paste your API key..."
+          />
+          <button class="btn-link" id="btn-save-form-key">Save</button>
+        </div>
+        <p class="api-note">Key is saved locally in your browser.</p>
+
+        <!-- Processing -->
+        <div id="form-processing-content" class="processing-content hidden">
+          <div class="spinner"></div>
+          <h2>Reading your form…</h2>
+          <p id="form-processing-status">Sending to Gemini AI</p>
+          <div class="preview-thumb-wrap">
+            <img id="preview-thumb" alt="Uploaded form preview" />
+          </div>
+        </div>
+
+        <!-- Review / Edit -->
+        <div id="form-review-screen" class="form-review-section hidden">
+          <div id="error-banner" class="error-banner hidden">
+            <span>⚠️</span>
+            <span id="error-message">Some fields may need correction.</span>
+          </div>
+
+          <div id="fields-container" class="fields-container">
+            <!-- Fields injected here by JS -->
+          </div>
+
+          <div class="action-row">
+            <button class="btn btn-secondary" id="btn-copy-form-json">
+              Copy JSON
+            </button>
+            <button class="btn btn-primary" id="btn-copy-form-text">
+              Copy as Text
+            </button>
+          </div>
+          <p class="copy-confirm hidden" id="form-copy-confirm">✅ Copied!</p>
+        </div>
+      </details>
+
+      <div class="buttons">
+        <button id="save-btn" type="button">Save report</button>
+        <button id="load-btn" type="button">Find report</button>
+      </div>
+
+      <div class="status" id="housing-status"></div>
+      <div class="meta" id="housing-meta"></div>
+    </div>
+
+    <script src="popup.bundle.js"></script>
+  </body>
+</html>

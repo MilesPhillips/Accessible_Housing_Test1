@@ -1,0 +1,19 @@
+{
+  "name": "accessible-living-assistant",
+  "version": "1.0.0",
+  "description": "A comprehensive Chrome extension for accessible living, combining housing report saving, address normalization, and form scanning.",
+  "main": "popup.bundle.js",
+  "scripts": {
+    "build": "esbuild popup.js --bundle --format=iife --platform=browser --outfile=popup.bundle.js",
+    "build:watch": "esbuild popup.js --bundle --format=iife --platform=browser --outfile=popup.bundle.js --watch",
+    "test": "echo \"No tests configured\""
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "esbuild": "^0.27.4",
+    "firebase": "^12.11.0"
+  }
+}
